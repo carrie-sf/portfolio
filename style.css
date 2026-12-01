@@ -628,17 +628,23 @@ h3 { font-size: var(--fs-h3); line-height: 1.3; }
 
 /* Description panel: the whole panel scrolls as one region */
 .description-panel {
+.description-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.detail-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
-  grid-template-rows: none;
+  display: grid;
+  gap: var(--space-3);
   align-content: start;
-  overscroll-behavior: contain;
-  scrollbar-gutter: stable;
+  padding-right: 6px;
 }
-.detail-body,
-.detail-list {
-  overflow: visible;
-}
-.description-panel:focus-visible {
-  outline: 3px solid var(--orange);
-  outline-offset: -6px;
+.detail-body, .detail-list { overflow: visible; }
+.detail-scroll:focus-visible { outline: 3px solid var(--orange); }
+
+@media (max-width: 980px) {
+  .detail-scroll { max-height: 40svh; }
 }
