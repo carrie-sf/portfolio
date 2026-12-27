@@ -1,0 +1,42 @@
+name: Song of the week
+
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: spotify-song
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: state
+          key: spotify-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: spotify-
+      - run: node spotify/update-song.mjs
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+      - uses: actions/cache/save@v4
+        if: always() && hashFiles('state/state.enc') != ''
+        with:
+          path: state
+          key: spotify-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Publish song
+        if: hashFiles('out/song.json') != ''
+        run: |
+          mv out/song.json /tmp/song.json
+          git checkout --orphan spotify-data
+          git rm -rfq .
+          mv /tmp/song.json song.json
+          git add song.json
+          git -c user.name="song-bot" -c user.email="song-bot@users.noreply.github.com" commit -qm "Song of the week"
+          git push -f origin spotify-data
