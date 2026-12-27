@@ -1,299 +1,439 @@
 <!doctype html>
-<link rel="stylesheet" href="style.css">
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caroline Lee</title>
-
+<meta name="description" content="Caroline Lee's interactive portfolio: dress the character to explore experience, projects, and skills.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="page">
-<header class="topbar">
-<div class="intro">
-  <span class="eyebrow">Caroline Lee</span>
-  <h1>Learn about me while creating my character!</h1>
-  <p class="text-secondary">Use the arrows to switch a category.</p>
-</div>
-</header>
 
-<nav class="switchboard" aria-label="Character customization controls">
-  <div class="switch-card active" data-control="hair">
-    <button class="arrow" data-layer="hair" data-dir="-1" aria-label="Previous experience">←</button>
-  <div class="switch-meta">
-    <span class="switch-label">Experience</span>
-    <span class="switch-name" id="hairName">Field Research</span>
+<!-- ============ START SCREEN ============ -->
+<section class="start-screen" id="startScreen" aria-label="Start screen">
+  <div class="sky" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></div>
+  <div class="start-content">
+    <h1 class="start-title">Caroline Lee</h1>
+    <p>Dress my character to explore my work.</p>
+    <div class="start-character" id="startCharacter" aria-hidden="true"></div>
+    <button class="btn start-btn" id="startBtn" type="button">Press start</button>
+    <a class="start-skip" href="files/Caroline Lee.pdf" target="_blank" rel="noopener noreferrer">Skip to my resume</a>
   </div>
-    <button class="arrow" data-layer="hair" data-dir="1" aria-label="Next experience">→
-    </button>
-  </div>
-  <div class="switch-card" data-control="shirt">
-<button class="arrow" data-layer="shirt" data-dir="-1" aria-label="Previous project">←</button>
-<div class="switch-meta">
-  <span class="switch-label">Projects</span>
-  <span class="switch-name" id="shirtName">Germplasm Evaluation</span>
-</div>
-<button class="arrow" data-layer="shirt" data-dir="1" aria-label="Next project">→</button>
-  </div>
-  <div class="switch-card" data-control="pants">
-    <button class="arrow" data-layer="pants" data-dir="-1" aria-label="Previous skill">←</button>
-  <div class="switch-meta">
-    <span class="switch-label">Skills</span>
-    <span class="switch-name" id="pantsName">Data Analysis</span>
-  </div>
-    <button class="arrow" data-layer="pants" data-dir="1" aria-label="Next skill">→</button>
-  </div>
-  <div class="switch-card" data-control="shoes">
-    <button class="arrow" data-layer="shoes" data-dir="-1" aria-label="Previous about me item">←</button>
-  <div class="switch-meta">
-    <span class="switch-label">About me</span>
-    <span class="switch-name" id="shoesName">Hobbies</span>
-  </div>
-    <button class="arrow" data-layer="shoes" data-dir="1" aria-label="Next about me item">→</button>
-  </div>
-</nav>
- 
-<section class="play-area">
-<section class="panel stage-panel scene-field" id="stagePanel" aria-label="Layered pixel character preview">
-<button class="accessorize-btn" id="accessorizeBtn" type="button" aria-expanded="false" aria-controls="accessoryMenu">Accessorize</button>
-<div class="accessory-menu" id="accessoryMenu" role="dialog" aria-label="Accessory menu">
-<div class="accessory-menu-header">
-<div>
-<span class="eyebrow">Accessory menu</span>
-<h3>Choose a cute extra</h3>
-</div>
-<button class="close-menu" id="closeAccessoryMenu" type="button" aria-label="Close accessory menu">×</button>
-</div>
-<div class="accessory-grid" id="accessoryGrid"></div>
-<p class="accessory-note">
-  <strong>Edit tip:</strong> add your own songs, facts, and cute items in the 
-  <code>accessories</code> list near the bottom of this file.
-</p>
-</div>
-
-<div class="character-stage" id="characterStage">
-<!-- Cute short-legged pixel sim guide -->
-<svg class="body-guide" viewBox="0 0 700 1000" role="img" aria-label="Pixel body guide">
-  <rect x="278" y="72" width="144" height="36" fill="#4b315f"/>
-  <rect x="246" y="108" width="208" height="112" fill="#4b315f"/>
-  <rect x="274" y="142" width="152" height="132" fill="#f2b99b"/>
-  <rect x="320" y="258" width="60" height="48" fill="#f2b99b"/>
-  <rect x="238" y="306" width="224" height="222" fill="#ffd7ef"/>
-  <rect x="204" y="336" width="42" height="150" fill="#f2b99b"/>
-  <rect x="454" y="336" width="42" height="150" fill="#f2b99b"/>
-  <rect x="258" y="528" width="78" height="178" fill="#9bd2ff"/>
-  <rect x="364" y="528" width="78" height="178" fill="#9bd2ff"/>
-  <rect x="224" y="706" width="124" height="48" fill="#ff8fcf"/>
-  <rect x="352" y="706" width="124" height="48" fill="#ff8fcf"/>
-  <rect x="314" y="180" width="20" height="20" fill="#20213f"/>
-  <rect x="386" y="180" width="20" height="20" fill="#20213f"/>
-  <rect x="336" y="230" width="48" height="14" fill="#ff7fbd"/>
-  <rect x="304" y="166" width="14" height="10" fill="#ffffff"/>
-  <rect x="376" y="166" width="14" height="10" fill="#ffffff"/>
-</svg>
-
-<div class="placeholder-part placeholder-shoes"></div>
-<div class="placeholder-part placeholder-pants"></div>
-<div class="placeholder-part placeholder-shirt"></div>
-<div class="placeholder-part placeholder-hair"></div>
-<img class="layer" id="shoesLayer" alt="Current shoes design" style="--z: 6;" />
-<img class="layer" id="pantsLayer" alt="Current pants design" style="--z: 7;" />
-<img class="layer" id="shirtLayer" alt="Current shirt design" style="--z: 8;" />
-<img class="layer" id="hairLayer" alt="Current hair design" style="--z: 9;" />
-<div class="accessory-layer" id="accessoryLayer" aria-hidden="true"></div>
-</div>
 </section>
-<aside class="info-column">
-<article class="panel description-panel" aria-live="polite">
-  <div class="detail-header">
-    <div>
-      <span class="eyebrow" id="detailCategory">Experience · Hair</span>
-      <h2 id="detailTitle">Field Research</h2>
-    </div>
-  </div>
-  <div class="detail-scroll" tabindex="0" aria-label="Details">
-    <p class="detail-body" id="detailBody"></p>
-    <ul class="detail-list" id="detailBullets"></ul>
-  </div>
-</article>
 
-<section class="panel contact-panel" aria-label="Contact information">
-<div>
-<span class="eyebrow">Contact</span>
-<h3>Let’s connect</h3>
-</div>
-  <div class="contact-grid">
-  <div class="contact-item"><strong>Email</strong><span><a href="mailto:CL2739@cornell.edu">CL2739@cornell.edu</a></span></div>
-  <div class="contact-item"><strong>LinkedIn</strong><span><a href="https://linkedin.com/in/Caroline-Yu-Kyoung-Lee" target="_blank" rel="noopener noreferrer">LinkedIn</a></span></div>
-  <div class="contact-item"><strong>Resume</strong><span><a href="files/Caroline Lee.pdf" target="_blank" rel="noopener noreferrer">Download Resume</a></span></div>
-</div>
-</section>
-</aside>
-</section>
+<main class="page" id="page">
+  <header class="intro">
+    <span class="eyebrow">Caroline Lee</span>
+    <h1>Learn about me while creating my character!</h1>
+    <p>Click a category to open its wardrobe, then pick something to wear.</p>
+  </header>
+
+  <!-- Four category buttons, filled in by the script -->
+  <nav class="switchboard" id="switchboard" aria-label="Wardrobe categories"></nav>
+
+  <div class="play-area">
+    <section class="panel stage" id="stage" data-scene="hair" aria-label="Character">
+      <div class="scene" id="scene" aria-hidden="true"></div>
+      <div class="stage-tools">
+        <button class="btn small" id="accessorizeBtn" type="button" aria-expanded="false" aria-controls="tray">Accessorize</button>
+        <button class="btn small" id="shuffleBtn" type="button">Surprise me</button>
+        <button class="btn small" id="motionBtn" type="button" aria-pressed="false">Pause motion</button>
+      </div>
+      <div class="character-spot">
+        <button class="character" id="character" type="button" aria-label="Say hi to Caroline"></button>
+      </div>
+      <p class="speech" id="speech" role="status" hidden></p>
+      <div class="dock">
+        <a class="now-playing" id="nowPlaying" target="_blank" rel="noopener noreferrer" hidden>
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="song-text"><span class="eyebrow" id="songLabel"></span><strong id="songTitle"></strong><span id="songArtist"></span></span>
+          <span class="song-go">Open in Spotify</span>
+        </a>
+        <div class="tray" id="tray" role="group" aria-label="Accessories" hidden></div>
+      </div>
+    </section>
+
+    <aside class="info-column">
+      <article class="panel description" id="description" aria-live="polite">
+        <span class="eyebrow" id="detailCategory"></span>
+        <h2 id="detailTitle"></h2>
+        <p class="detail-body" id="detailBody"></p>
+        <ul class="detail-list" id="detailBullets"></ul>
+        <button class="btn small" id="seeAllBtn" type="button"></button>
+      </article>
+
+      <section class="panel contact" aria-label="Contact information">
+        <h3>Let’s connect</h3>
+        <div class="contact-grid">
+          <a href="mailto:CL2739@cornell.edu"><strong>Email</strong><span>CL2739@cornell.edu</span></a>
+          <a href="https://linkedin.com/in/Caroline-Yu-Kyoung-Lee" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong><span>Caroline Lee</span></a>
+          <a href="files/Caroline Lee.pdf" target="_blank" rel="noopener noreferrer"><strong>Resume</strong><span>Open PDF</span></a>
+        </div>
+      </section>
+    </aside>
+  </div>
 </main>
-  <script>
+
+<!-- ============ WARDROBE PANEL (opens when a category is clicked) ============ -->
+<dialog class="wardrobe" id="wardrobe" aria-labelledby="wardrobeTitle">
+  <div class="wardrobe-top">
+    <div>
+      <h2 id="wardrobeTitle"></h2>
+      <p id="wardrobeSub"></p>
+    </div>
+    <button class="btn close" id="wardrobeClose" type="button" aria-label="Close wardrobe">×</button>
+  </div>
+  <div class="wardrobe-items" id="wardrobeItems"></div>
+</dialog>
+
+<script>
+    /* ================= YOUR CONTENT =================
+       Edit names, text and bullets here. "crop" is the part of the 700 x 1000
+       image shown in previews: "x y width height".                          */
     const portfolio = {
       hair: {
         label: "Experience",
         itemType: "Hair",
-        imageId: "hairLayer",
-        nameId: "hairName",
         items: [
-          { name: "BTI", image: "images/BTI_hair.png", body: "Undergraduate computational biologist and lab assistant, analyzing large-scale biological datasets with Python and pandas to support active lab research", bullets: ["Large-scale data analysis and visualization", "Ithaca, New York, 2024-2026", "Python, pandas, data visualization"]},
-          { name: "Syngenta", image: "images/Syngenta_hair.png", body: "Corn breeding, germplasm, and data science intern with the Northern Corn Breeding team, connecting field operations with data-driven decisions", bullets: ["Data quality control with R and SQL", "Hands-on field work: note-taking and hand pollination", "Sharpened data analysis and visualization skills"] },
-          { name: "R2 Surgical", image: "images/R2_hair.png", body: "Sales intern and Green Initiative program manager for the Midwest region, driving sustainability outreach to prospective clients", bullets: ["Proficient in the Microsoft Suite", "Client communication and organization", "Face-to-face engagement with prospective clients"] }
+          { name: "BTI", image: "images/BTI_hair.png", crop: "216 0 270 306", body: "Undergraduate computational biologist and lab assistant, analyzing large-scale biological datasets with Python and pandas to support active lab research", bullets: ["Large-scale data analysis and visualization", "Ithaca, New York, 2024-2026", "Python, pandas, data visualization"]},
+          { name: "Syngenta", image: "images/Syngenta_hair.png", crop: "196 56 308 390", body: "Corn breeding, germplasm, and data science intern with the Northern Corn Breeding team, connecting field operations with data-driven decisions", bullets: ["Data quality control with R and SQL", "Hands-on field work: note-taking and hand pollination", "Sharpened data analysis and visualization skills"] },
+          { name: "R2 Surgical", image: "images/R2_hair.png", crop: "200 56 306 534", body: "Sales intern and Green Initiative program manager for the Midwest region, driving sustainability outreach to prospective clients", bullets: ["Proficient in the Microsoft Suite", "Client communication and organization", "Face-to-face engagement with prospective clients"] }
         ]
       },
       shirt: {
         label: "Projects",
         itemType: "Shirt",
-        imageId: "shirtLayer",
-        nameId: "shirtName",
         items: [
-          { name: "Data QC Filtration", image: "images/Data_top.png", body: "Built a data quality control pipeline that improved prediction accuracy across all relative maturity groups in Syngenta corn", bullets: ["Company: Syngenta", "R with 5-fold cross-validation", "Measurably improved prediction accuracy"]},
-          { name: "Nucleate Phlo Hackathon", image: "images/Hackathon_top.png", body: "Developed a pearl millet proposal combining research, legislative analysis, and a business plan", bullets: ["Organization: Valley Dao", "Beta tested an AI model", "Legislatively, economically, and environmentally sustainable"]},
-          { name: "Fishovision", image: "images/Genome_top.png", body: "Computer vision model to track fish feeding behavior through video data, clean up, and graphing in R and python", bullets: ["Organization: Cornell University Sustainable Design Aquaculture", "Computer vision and bioinformatics", "Efficient handling of large datasets"] }
+          { name: "Data QC Filtration", image: "images/Data_top.png", crop: "178 292 346 262", body: "Built a data quality control pipeline that improved prediction accuracy across all relative maturity groups in Syngenta corn", bullets: ["Company: Syngenta", "R with 5-fold cross-validation", "Measurably improved prediction accuracy"]},
+          { name: "Nucleate Phlo Hackathon", image: "images/Hackathon_top.png", crop: "184 280 334 260", body: "Developed a pearl millet proposal combining research, legislative analysis, and a business plan", bullets: ["Organization: Valley Dao", "Beta tested an AI model", "Legislatively, economically, and environmentally sustainable"]},
+          { name: "Fishovision", image: "images/Genome_top.png", crop: "192 292 318 236", body: "Computer vision model to track fish feeding behavior through video data, clean up, and graphing in R and python", bullets: ["Organization: Cornell University Sustainable Design Aquaculture", "Computer vision and bioinformatics", "Efficient handling of large datasets"] }
         ]
       },
       pants: {
         label: "Skills",
         itemType: "Pants",
-        imageId: "pantsLayer",
-        nameId: "pantsName",
         items: [
-          { name: "Organization", image: "images/Data_pants.png", body: "Experienced in organizing and managing projects in professional settings", bullets: ["Microsoft Suite and similar professional tools", "Notion, Canva, and other productivity tools", "Meeting coordination and project management"]},
-          { name: "Research Methods", image: "images/Field_pants.png", body: "Hands-on experience with research methods in both the lab and the field", bullets: ["Field notes, safety, and harvest practices", "Wet laboratory techniques", "Rigorous data management and analysis"]},
-          { name: "Coding", image: "images/Coding_pants.png", body: "Coursework in programming and statistics at Cornell University", bullets: ["R for statistics and causal inference", "Python, pandas, DuckDB", "HTML, CSS, and JavaScript for web development"] }
+          { name: "Organization", image: "images/Data_pants.png", crop: "196 498 310 236", body: "Experienced in organizing and managing projects in professional settings", bullets: ["Microsoft Suite and similar professional tools", "Notion, Canva, and other productivity tools", "Meeting coordination and project management"]},
+          { name: "Research Methods", image: "images/Field_pants.png", crop: "196 498 310 236", body: "Hands-on experience with research methods in both the lab and the field", bullets: ["Field notes, safety, and harvest practices", "Wet laboratory techniques", "Rigorous data management and analysis"]},
+          { name: "Coding", image: "images/Coding_pants.png", crop: "222 498 274 232", body: "Coursework in programming and statistics at Cornell University", bullets: ["R for statistics and causal inference", "Python, pandas, DuckDB", "HTML, CSS, and JavaScript for web development"] }
         ]
       },
       shoes: {
         label: "About me",
         itemType: "Shoes",
-        imageId: "shoesLayer",
-        nameId: "shoesName",
         items: [
-          { name: "Hobbies", image: "images/Hobbies_shoes.png", body: "Creative expression is a big part of who I am, and this site is one example of it. Some things I enjoy include:", bullets: ["Playing guitar, both electric and acoustic", "Embroidery, bracelet making, and scrapbooking", "Cooking and baking"]},
-          { name: "Interests", image: "images/Interests_shoes.png", body: "I'm especially interested in using data analytics to tackle impactful problems.", bullets: ["Quality control", "Causal inference", "Prediction and modeling"]},
-          { name: "Future Direction", image: "images/Future_shoes.png", body: "I aim to make a meaningful impact in any role I hold, helping drive the growth and improvement of the next generation.", bullets: ["Impact-driven work", "Supporting the next generation", "Continuous learning and growth"]}
+          { name: "Hobbies", image: "images/Hobbies_shoes.png", crop: "204 700 294 68", body: "Creative expression is a big part of who I am, and this site is one example of it. Some things I enjoy include:", bullets: ["Playing guitar, both electric and acoustic", "Embroidery, bracelet making, and scrapbooking", "Cooking and baking"]},
+          { name: "Interests", image: "images/Interests_shoes.png", crop: "204 700 294 68", body: "I'm especially interested in using data analytics to tackle impactful problems.", bullets: ["Quality control", "Causal inference", "Prediction and modeling"]},
+          { name: "Future Direction", image: "images/Future_shoes.png", crop: "204 694 294 74", body: "I aim to make a meaningful impact in any role I hold, helping drive the growth and improvement of the next generation.", bullets: ["Impact-driven work", "Supporting the next generation", "Continuous learning and growth"]}
         ]
       }
     };
- 
-    const state = { hair: 0, shirt: 0, pants: 0, shoes: 0 };
-    let activeLayer = "hair";
-    let activeAccessory = 0;
-    const accessories = [
-      {
-        name: "No accessory",
-        icon: "·",
-        fact: "A clean base look for the cute sim.",
-        layerHtml: ""
-      },
-      {
-        name: "Headphones",
-        icon: "♫",
-        fact: "Song slot: add a favorite song, study playlist, or comfort track here.",
-        layerHtml: '<div class="pixel-headphones"><span class="pixel-band"></span></div>'
-      },
-      {
-        name: "Sparkles",
-        icon: "✦",
-        fact: "Whimsical fact slot: add a tiny fun fact, motto, or hidden detail.",
-        layerHtml: '<div class="sparkle-set"><span></span><span></span><span></span></div>'
-      },
-      {
-        name: "Pink Bow",
-        icon: "♡",
-        fact: "Cute detail slot: add something soft, playful, or personal.",
-        layerHtml: '<div class="bow-accessory"><span class="bow-knot"></span></div>'
-      }
+
+    /* Where the weekly Spotify song is published (see SPOTIFY-SETUP.md) */
+    const SONG_URL = "https://raw.githubusercontent.com/carrie-sf/portfolio/spotify-data/song.json";
+
+    /* What the character says when you click her */
+    const lines = [
+      "Hi, I'm Caroline!",
+      "Click a category up top to change my look.",
+      "I play electric and acoustic guitar.",
+      "Try the Accessorize button!"
     ];
- 
-    function imageFor(layerName, index) {
-      return portfolio[layerName].items[index].image || "";
+
+    /* ================= ACCESSORIES =================
+       Pixel art on the same 700 x 1000 grid as the character.
+       Draw with px(x, y, width, height, color).                              */
+    const INK = "#20213f";
+    const px = (x, y, w, h, fill, outline = true) =>
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${outline ? ` stroke="${INK}" stroke-width="6"` : ""}/>`;
+    const star = (cx, cy, s) => `<g class="twinkle">` +
+      px(cx - s / 2, cy - s * 1.5, s, s * 3, "#ffffff") + px(cx - s * 1.5, cy - s / 2, s * 3, s, "#ffffff") +
+      px(cx - s / 2 + 3, cy - s * 1.5 + 3, s - 6, s * 3 - 6, "#ffffff", false) + `</g>`;
+
+    const accessories = [
+      { id: "headphones", name: "Headphones", crop: "200 36 300 200", fact: "My song of the week is coming soon.",
+        art: px(246, 46, 208, 20, "#ff7fbd") + px(226, 58, 20, 96, "#ff7fbd") + px(454, 58, 20, 96, "#ff7fbd") +
+             px(210, 138, 46, 88, "#ff7fbd") + px(444, 138, 46, 88, "#ff7fbd") +
+             px(220, 150, 12, 22, "#ffffff", false) + px(454, 150, 12, 22, "#ffffff", false) },
+      { id: "guitar", name: "Guitar", crop: "222 308 284 230", fact: "I play both electric and acoustic guitar.",
+        art: px(456, 318, 40, 32, INK) +
+             [0, 1, 2, 3, 4].map(i => px(372 + i * 20, 404 - i * 18, 24, 24, "#8a5a3b")).join("") +
+             px(252, 394, 112, 40, "#ff9f5a") + px(232, 424, 152, 104, "#ff9f5a") +
+             px(250, 428, 116, 12, "#ff9f5a", false) + px(290, 452, 34, 34, INK, false) + px(270, 500, 74, 8, "#8a5a3b", false) },
+      { id: "goggles", name: "Lab goggles", crop: "240 140 220 96", fact: "Wet lab techniques are part of my research toolkit.",
+        art: px(246, 180, 208, 12, "#6f8cff", false) +
+             px(296, 164, 56, 48, "rgba(84,198,255,.45)") + px(368, 164, 56, 48, "rgba(84,198,255,.45)") +
+             px(352, 180, 16, 10, INK, false) + px(304, 172, 10, 10, "#ffffff", false) + px(376, 172, 10, 10, "#ffffff", false) },
+      { id: "corn", name: "Corn cob", crop: "440 396 110 168", fact: "I've hand-pollinated corn in the field with Syngenta.",
+        art: px(474, 404, 48, 112, "#ffe066") +
+             [0, 1, 2, 3, 4, 5].map(r => [0, 1].map(c => px(482 + c * 18, 414 + r * 16, 10, 10, "#f2c230", false)).join("")).join("") +
+             px(460, 486, 24, 70, "#6fd36f") + px(512, 486, 24, 70, "#6fd36f") + px(454, 470, 42, 24, "#f2b99b") },
+      { id: "sprout", name: "Sprout", crop: "294 4 114 80", fact: "Plant science student: always growing.",
+        art: px(344, 22, 12, 54, "#3aa655") + px(304, 30, 40, 18, "#6fd36f") + px(356, 12, 42, 18, "#6fd36f") },
+      { id: "bow", name: "Pink bow", crop: "388 58 104 68", fact: "Embroidery, bracelet making, and scrapbooking are some of my hobbies.",
+        art: px(398, 72, 36, 40, "#ff8fcf") + px(446, 72, 36, 40, "#ff8fcf") + px(426, 82, 28, 24, "#ffd7ef") },
+      { id: "sparkles", name: "Sparkles", crop: "145 115 66 72", fact: "This site is one way I express myself creatively.",
+        art: star(178, 150, 16) + star(536, 240, 12) + star(170, 330, 10) + star(540, 90, 10) }
+    ];
+
+    /* ================= GAME ================= */
+    const $ = (id) => document.getElementById(id);
+    const layers = ["shoes", "pants", "shirt", "hair"];   // back to front
+    const order = ["hair", "shirt", "pants", "shoes"];    // order of the buttons
+    const state = { hair: 0, shirt: 0, pants: 0, shoes: 0 };
+    const worn = new Set();
+    let activeLayer = "hair";
+    let song = null;
+
+    const itemOf = (layer) => portfolio[layer].items[state[layer]];
+    const thumb = (item) =>
+      `<svg class="thumb" viewBox="${item.crop || "150 0 400 790"}" aria-hidden="true"><image href="${item.image}" width="700" height="1000"/></svg>`;
+
+    /* The body is split so the top half can breathe while the legs stay planted */
+    const bodyLegs = px(258, 528, 78, 178, "#9bd2ff", false) + px(364, 528, 78, 178, "#9bd2ff", false) +
+      px(224, 706, 124, 48, "#ff8fcf", false) + px(352, 706, 124, 48, "#ff8fcf", false);
+    const bodyTop = px(278, 72, 144, 36, "#4b315f", false) + px(246, 108, 208, 112, "#4b315f", false) +
+      px(274, 142, 152, 132, "#f2b99b", false) + px(320, 258, 60, 48, "#f2b99b", false) +
+      px(238, 306, 224, 190, "#ffd7ef", false) + px(238, 496, 224, 32, "#f2b99b", false) + px(204, 336, 42, 150, "#f2b99b", false) + px(454, 336, 42, 150, "#f2b99b", false) +
+      `<g class="eyes">${px(314, 180, 20, 20, INK, false)}${px(386, 180, 20, 20, INK, false)}${px(304, 166, 14, 10, "#fff", false)}${px(376, 166, 14, 10, "#fff", false)}</g>` +
+      px(336, 230, 48, 14, "#ff7fbd", false);
+    const art = (inner, cls = "") => `<svg class="art ${cls}" viewBox="0 0 700 1000" aria-hidden="true">${inner}</svg>`;
+    const img = (layer) => `<img class="art" data-layer="${layer}" src="${itemOf(layer).image}" alt="">`;
+    const characterHtml = () => `
+      <span class="floor-shadow"></span>
+      <span class="body"><span class="grid">
+        ${art(bodyLegs)}${img("shoes")}${img("pants")}
+        <span class="upper">${art(bodyTop)}${img("shirt")}${img("hair")}<span class="worn"></span></span>
+      </span></span>`;
+
+    /* Replays a CSS animation class */
+    function play(el, name) {
+      el.classList.remove(name);
+      void el.offsetWidth;
+      el.classList.add(name);
     }
- 
-    function renderLayer(layerName) {
-      const config = portfolio[layerName];
-      const index = state[layerName];
-      const item = config.items[index];
-      document.getElementById(config.imageId).src = imageFor(layerName, index);
-      document.getElementById(config.nameId).textContent = item.name;
-      const control = document.querySelector(`.switch-card[data-control="${layerName}"]`);
-      if (control) control.classList.toggle("active", layerName === activeLayer);
+
+    function renderButtons() {
+      $("switchboard").innerHTML = order.map((layer) => `
+        <button class="category${layer === activeLayer ? " active" : ""}" type="button" data-layer="${layer}" aria-haspopup="dialog">
+          ${thumb(itemOf(layer))}
+          <span class="category-text">
+            <span class="eyebrow">${portfolio[layer].label}</span>
+            <strong>${itemOf(layer).name}</strong>
+            <span class="hint">Change ${portfolio[layer].itemType.toLowerCase()}</span>
+          </span>
+        </button>`).join("");
     }
- 
+
     function renderDescription() {
       const config = portfolio[activeLayer];
-      const item = config.items[state[activeLayer]];
-      document.getElementById("detailCategory").textContent = `${config.label} · ${config.itemType}`;
-      document.getElementById("detailTitle").textContent = item.name;
-      document.getElementById("detailBody").textContent = item.body;
- 
-      const list = document.getElementById("detailBullets");
-      list.innerHTML = "";
-      item.bullets.forEach((bullet) => {
+      const item = itemOf(activeLayer);
+      $("detailCategory").textContent = `${config.label} · ${config.itemType}`;
+      $("detailTitle").textContent = item.name;
+      $("detailBody").textContent = item.body;
+      $("detailBullets").innerHTML = "";
+      item.bullets.forEach((text, i) => {
         const li = document.createElement("li");
-        li.textContent = bullet;
-        list.appendChild(li);
+        li.textContent = text;
+        li.style.setProperty("--i", i);
+        $("detailBullets").appendChild(li);
       });
+      $("seeAllBtn").textContent = `See all ${config.items.length}: ${config.label.toLowerCase()}`;
+      play($("description"), "swap");
     }
- 
-    function renderAccessories() {
-      const grid = document.getElementById("accessoryGrid");
-      grid.innerHTML = "";
-      accessories.forEach((item, index) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = `accessory-card${index === activeAccessory ? " active" : ""}`;
-        button.innerHTML = `
-<span class="accessory-icon">${item.icon}</span>
-<span><span class="accessory-title">${item.name}</span><span class="accessory-fact">${item.fact}</span></span>
-        `;
-        button.addEventListener("click", () => {
-          activeAccessory = index;
-          renderAccessories();
-          document.getElementById("accessoryMenu").classList.remove("open");
-          document.getElementById("accessorizeBtn").setAttribute("aria-expanded", "false");
-        });
-        grid.appendChild(button);
-      });
-      document.getElementById("accessoryLayer").innerHTML = accessories[activeAccessory].layerHtml;
+
+    /* Wardrobe panel: every option in the category, side by side */
+    function openWardrobe(layer) {
+      const config = portfolio[layer];
+      $("wardrobeTitle").textContent = config.itemType;
+      $("wardrobeSub").textContent = `${config.label}: click one to wear it and read about it`;
+      $("wardrobeItems").innerHTML = config.items.map((item, i) => `
+        <button class="option${i === state[layer] ? " wearing" : ""}" type="button" data-layer="${layer}" data-index="${i}" style="--i:${i}">
+          <span class="option-preview">${thumb(item)}</span>
+          <strong>${item.name}</strong>
+          <span class="option-tag">${i === state[layer] ? "Wearing" : "Wear this"}</span>
+        </button>`).join("");
+      $("wardrobe").showModal();
+      $("wardrobeItems").querySelector(".wearing").focus();
     }
- 
-    function renderAll() {
-      Object.keys(portfolio).forEach(renderLayer);
+
+    function wear(layer, index) {
+      state[layer] = index;
+      activeLayer = layer;
+      const image = $("character").querySelector(`[data-layer="${layer}"]`);
+      image.src = itemOf(layer).image;
+      play(image, "drop");
+      play($("character"), "hop");
+      burst(layer);
+      renderButtons();
       renderDescription();
+      renderScene();
+    }
+
+    /* Pixel confetti around the piece that changed */
+    function burst(layer) {
+      const y = { hair: 18, shirt: 52, pants: 78, shoes: 93 }[layer];
+      const colors = ["#ff7fbd", "#6f8cff", "#ffe066", "#ffffff", "#54c6ff"];
+      for (let i = 0; i < 18; i++) {
+        const bit = document.createElement("span");
+        const angle = (i / 18) * Math.PI * 2;
+        const far = 70 + Math.random() * 70;
+        bit.className = "bit";
+        bit.style.cssText = `top:${y}%;background:${colors[i % 5]};--dx:${Math.cos(angle) * far}px;--dy:${Math.sin(angle) * far}px`;
+        bit.addEventListener("animationend", () => bit.remove());
+        $("character").appendChild(bit);
+        setTimeout(() => bit.remove(), 1200);
+      }
+    }
+
+    /* Each category has its own moving background */
+    function renderScene() {
+      if ($("stage").dataset.scene === activeLayer && $("scene").innerHTML) return;
+      $("stage").dataset.scene = activeLayer;
+      const many = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join("");
+      const clouds = '<i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i>';
+      const stalk = '<svg viewBox="0 0 30 80">' + px(13, 8, 5, 72, "#3aa655", false) + px(3, 30, 10, 5, "#3aa655", false) + px(3, 24, 5, 8, "#3aa655", false) +
+        px(18, 44, 10, 5, "#3aa655", false) + px(23, 37, 5, 8, "#3aa655", false) + px(17, 20, 8, 20, "#ffe066", false) + px(12, 0, 7, 10, "#f2c230", false) + "</svg>";
+      $("scene").innerHTML = {
+        hair: clouds + '<div class="corn-row">' + many(12, i => `<span style="--i:${i}">${stalk}</span>`) + "</div>",
+        shirt: many(14, i => `<i class="bubble" style="left:${(i * 37) % 96 + 2}%;--i:${i};--s:${10 + (i * 7) % 18}px"></i>`),
+        pants: '<i class="sun"></i>' + clouds,
+        shoes: many(28, i => `<i class="star" style="left:${(i * 41) % 98 + 1}%;top:${(i * 23) % 56 + 2}%;--i:${i}"></i>`)
+      }[activeLayer];
+    }
+
+    let speechTimer;
+    function say(text) {
+      $("speech").textContent = text;
+      $("speech").hidden = false;
+      play($("speech"), "pop");
+      clearTimeout(speechTimer);
+      speechTimer = setTimeout(() => { $("speech").hidden = true; }, 5000);
+    }
+
+    function renderAccessories() {
+      $("tray").innerHTML = accessories.map((a) => `
+        <button class="tray-item" type="button" data-id="${a.id}" aria-pressed="${worn.has(a.id)}">
+          <svg viewBox="${a.crop}" aria-hidden="true">${a.art}</svg><span>${a.name}</span>
+        </button>`).join("") +
+        `<button class="tray-item" type="button" data-id="none"${worn.size ? "" : " disabled"}><b aria-hidden="true">×</b><span>Take all off</span></button>`;
+      $("character").querySelector(".worn").innerHTML =
+        accessories.filter((a) => worn.has(a.id)).map((a) => art(a.art, "acc-" + a.id)).join("");
+      $("nowPlaying").hidden = !(song && worn.has("headphones"));
+    }
+
+    function toggleAccessory(id) {
+      if (id === "none") worn.clear();
+      else if (worn.has(id)) worn.delete(id);
+      else {
+        worn.add(id);
+        const fact = accessories.find((a) => a.id === id).fact;
+        say(id === "headphones" && song ? `On repeat: ${song.title} by ${song.artist}` : fact);
+        play($("character"), "hop");
+      }
       renderAccessories();
+      (document.querySelector(`.tray-item[data-id="${id}"]:not(:disabled)`) || $("accessorizeBtn")).focus();
     }
- 
-    function shift(layerName, direction) {
-      const length = portfolio[layerName].items.length;
-      state[layerName] = (state[layerName] + direction + length) % length;
-      activeLayer = layerName;
-      renderAll();
+
+    /* Spotify: shows the song when the setup has been done, otherwise stays hidden */
+    async function loadSong() {
+      try {
+        const res = await fetch(SONG_URL);
+        if (!res.ok) return;
+        const data = await res.json();
+        const age = Date.now() - new Date(data.updated).getTime();
+        if (!data.title || !data.artist || !(age < 10 * 86400000)) return;
+        if (!String(data.url).startsWith("https://open.spotify.com/")) return;
+        song = data;
+        $("songLabel").textContent = data.basis === "week" ? "My top song this week" : "My top song lately";
+        $("songTitle").textContent = data.title;
+        $("songArtist").textContent = data.artist;
+        $("nowPlaying").href = data.url;
+        renderAccessories();
+      } catch { /* offline or not set up yet */ }
     }
- 
-    document.querySelectorAll(".arrow[data-layer]").forEach((button) => {
-      button.addEventListener("click", () => shift(button.dataset.layer, Number(button.dataset.dir)));
+
+    /* ---------- Clicks and keys ---------- */
+    $("switchboard").addEventListener("click", (e) => {
+      const button = e.target.closest(".category");
+      if (button) openWardrobe(button.dataset.layer);
     });
- 
-    document.addEventListener("keydown", (event) => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key === "ArrowRight") shift(activeLayer, 1);
-      if (event.key === "ArrowLeft") shift(activeLayer, -1);
-      const order = ["hair", "shirt", "pants", "shoes"];
-      if (["1", "2", "3", "4"].includes(event.key)) {
-        activeLayer = order[Number(event.key) - 1];
-        renderAll();
-      }
-      if (event.key === "Escape") {
-        accessoryMenu.classList.remove("open");
-        accessorizeBtn.setAttribute("aria-expanded", "false");
-      }
+    $("seeAllBtn").addEventListener("click", () => openWardrobe(activeLayer));
+    $("wardrobeItems").addEventListener("click", (e) => {
+      const option = e.target.closest(".option");
+      if (!option) return;
+      $("wardrobe").close();
+      wear(option.dataset.layer, Number(option.dataset.index));
+      document.querySelector(`.category[data-layer="${activeLayer}"]`).focus({ preventScroll: true });
+      if (innerWidth <= 860) $("stage").scrollIntoView({ behavior: "smooth", block: "start" });
     });
- 
-    renderAll();
+    $("wardrobeItems").addEventListener("keydown", (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      const all = [...$("wardrobeItems").children];
+      all[(all.indexOf(document.activeElement) + step + all.length) % all.length].focus();
+    });
+    $("wardrobeClose").addEventListener("click", () => $("wardrobe").close());
+    $("wardrobe").addEventListener("click", (e) => { if (e.target === $("wardrobe")) $("wardrobe").close(); });
+
+    $("accessorizeBtn").addEventListener("click", () => {
+      $("tray").hidden = !$("tray").hidden;
+      $("accessorizeBtn").setAttribute("aria-expanded", String(!$("tray").hidden));
+      if (!$("tray").hidden) $("tray").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    $("tray").addEventListener("click", (e) => {
+      const item = e.target.closest(".tray-item");
+      if (item) toggleAccessory(item.dataset.id);
+    });
+    $("shuffleBtn").addEventListener("click", () => {
+      order.forEach((layer) => {
+        const total = portfolio[layer].items.length;
+        state[layer] = (state[layer] + 1 + Math.floor(Math.random() * (total - 1))) % total;
+        const image = $("character").querySelector(`[data-layer="${layer}"]`);
+        image.src = itemOf(layer).image;
+        play(image, "drop");
+      });
+      const next = order[Math.floor(Math.random() * order.length)];
+      wear(next, state[next]);
+    });
+    let line = 0;
+    $("character").addEventListener("click", () => {
+      play($("character"), "hop");
+      say(lines[line++ % lines.length]);
+    });
+    $("motionBtn").addEventListener("click", () => {
+      const paused = document.body.classList.toggle("paused");
+      $("motionBtn").setAttribute("aria-pressed", String(paused));
+      $("motionBtn").textContent = paused ? "Play motion" : "Pause motion";
+    });
+
+    /* ---------- Start screen: shown once per visit ---------- */
+    function startGame(instant) {
+      $("page").inert = false;
+      try { sessionStorage.setItem("started", "yes"); } catch {}
+      if (instant) return $("startScreen").remove();
+      $("startScreen").classList.add("leaving");
+      setTimeout(() => {
+        $("startScreen").remove();
+        play($("character"), "hop");
+        say(lines[line++]);
+      }, 600);
+    }
+    $("startBtn").addEventListener("click", () => startGame(false), { once: true });
+
+    /* ---------- Go ---------- */
+    $("character").innerHTML = characterHtml();
+    $("startCharacter").innerHTML = characterHtml();
+    renderButtons();
+    renderDescription();
+    renderAccessories();
+    renderScene();
+    loadSong();
+    Object.values(portfolio).forEach((c) => c.items.forEach((i) => { new Image().src = i.image; }));
+    let started = false;
+    try { started = sessionStorage.getItem("started") === "yes"; } catch {}
+    if (started) startGame(true);
+    else { $("page").inert = true; $("startBtn").focus(); }
 </script>
 </body>
 </html>
