@@ -14,7 +14,7 @@
   <div class="sky" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></div>
   <div class="start-content">
     <h1 class="start-title">Caroline Lee</h1>
-    <p>Dress my character to explore my work.</p>
+    <p>Scroll to dress my character and see my work.</p>
     <div class="start-character" id="startCharacter" aria-hidden="true"></div>
     <button class="btn start-btn" id="startBtn" type="button">Press start</button>
     <a class="start-skip" href="files/Caroline Lee.pdf" target="_blank" rel="noopener noreferrer">Skip to my resume</a>
@@ -23,13 +23,20 @@
 
 <main class="page" id="page">
   <header class="intro">
-    <span class="eyebrow">Caroline Lee</span>
-    <h1>Learn about me while creating my character!</h1>
-    <p>Click a category to open its wardrobe, then pick something to wear.</p>
+    <div>
+      <span class="eyebrow">Caroline Lee</span>
+      <h1>Learn about me while creating my character!</h1>
+      <p>Just scroll. My outfit changes with whatever you’re reading.</p>
+    </div>
+    <div class="contact" role="group" aria-label="Contact">
+      <a class="btn small" href="files/Caroline Lee.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      <a class="btn small" href="mailto:CL2739@cornell.edu">Email</a>
+      <a class="btn small" href="https://linkedin.com/in/Caroline-Yu-Kyoung-Lee" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
   </header>
 
-  <!-- Four category buttons, filled in by the script -->
-  <nav class="switchboard" id="switchboard" aria-label="Wardrobe categories"></nav>
+  <!-- Jump links, filled in by the script -->
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
 
   <div class="play-area">
     <section class="panel stage" id="stage" data-scene="hair" aria-label="Character">
@@ -53,38 +60,10 @@
       </div>
     </section>
 
-    <aside class="info-column">
-      <article class="panel description" id="description" aria-live="polite">
-        <span class="eyebrow" id="detailCategory"></span>
-        <h2 id="detailTitle"></h2>
-        <p class="detail-body" id="detailBody"></p>
-        <ul class="detail-list" id="detailBullets"></ul>
-        <button class="btn small" id="seeAllBtn" type="button"></button>
-      </article>
-
-      <section class="panel contact" aria-label="Contact information">
-        <h3>Let’s connect</h3>
-        <div class="contact-grid">
-          <a href="mailto:CL2739@cornell.edu"><strong>Email</strong><span>CL2739@cornell.edu</span></a>
-          <a href="https://linkedin.com/in/Caroline-Yu-Kyoung-Lee" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong><span>Caroline Lee</span></a>
-          <a href="files/Caroline Lee.pdf" target="_blank" rel="noopener noreferrer"><strong>Resume</strong><span>Open PDF</span></a>
-        </div>
-      </section>
-    </aside>
+    <!-- Every entry, always visible, filled in by the script -->
+    <div class="entries" id="entries"></div>
   </div>
 </main>
-
-<!-- ============ WARDROBE PANEL (opens when a category is clicked) ============ -->
-<dialog class="wardrobe" id="wardrobe" aria-labelledby="wardrobeTitle">
-  <div class="wardrobe-top">
-    <div>
-      <h2 id="wardrobeTitle"></h2>
-      <p id="wardrobeSub"></p>
-    </div>
-    <button class="btn close" id="wardrobeClose" type="button" aria-label="Close wardrobe">×</button>
-  </div>
-  <div class="wardrobe-items" id="wardrobeItems"></div>
-</dialog>
 
 <script>
     /* ================= YOUR CONTENT =================
@@ -135,7 +114,7 @@
     /* What the character says when you click her */
     const lines = [
       "Hi, I'm Caroline!",
-      "Click a category up top to change my look.",
+      "Keep scrolling to change my look.",
       "I play electric and acoustic guitar.",
       "Try the Accessorize button!"
     ];
@@ -179,10 +158,10 @@
     /* ================= GAME ================= */
     const $ = (id) => document.getElementById(id);
     const layers = ["shoes", "pants", "shirt", "hair"];   // back to front
-    const order = ["hair", "shirt", "pants", "shoes"];    // order of the buttons
+    const order = ["hair", "shirt", "pants", "shoes"];    // order of the sections
     const state = { hair: 0, shirt: 0, pants: 0, shoes: 0 };
     const worn = new Set();
-    let activeLayer = "hair";
+    let activeLayer = "";
     let song = null;
 
     const itemOf = (layer) => portfolio[layer].items[state[layer]];
@@ -213,61 +192,68 @@
       el.classList.add(name);
     }
 
-    function renderButtons() {
-      $("switchboard").innerHTML = order.map((layer) => `
-        <button class="category${layer === activeLayer ? " active" : ""}" type="button" data-layer="${layer}" aria-haspopup="dialog">
-          ${thumb(itemOf(layer))}
-          <span class="category-text">
-            <span class="eyebrow">${portfolio[layer].label}</span>
-            <strong>${itemOf(layer).name}</strong>
-            <span class="hint">Change ${portfolio[layer].itemType.toLowerCase()}</span>
-          </span>
-        </button>`).join("");
+    function renderPage() {
+      $("tabs").innerHTML = order.map((layer) =>
+        `<a href="#${layer}" data-layer="${layer}">${portfolio[layer].label}</a>`).join("");
+      $("entries").innerHTML = order.map((layer) => `
+        <section id="${layer}" aria-labelledby="${layer}-title">
+          <h2 id="${layer}-title">${portfolio[layer].label}</h2>
+          ${portfolio[layer].items.map((item, i) => `
+            <article class="panel entry" data-layer="${layer}" data-index="${i}">
+              <button class="entry-thumb" type="button" aria-label="Wear the ${item.name} ${portfolio[layer].itemType.toLowerCase()}">${thumb(item)}</button>
+              <div>
+                <h3>${item.name}</h3>
+                <p>${item.body}</p>
+                <ul>${item.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+              </div>
+            </article>`).join("")}
+        </section>`).join("");
     }
 
-    function renderDescription() {
-      const config = portfolio[activeLayer];
-      const item = itemOf(activeLayer);
-      $("detailCategory").textContent = `${config.label} · ${config.itemType}`;
-      $("detailTitle").textContent = item.name;
-      $("detailBody").textContent = item.body;
-      $("detailBullets").innerHTML = "";
-      item.bullets.forEach((text, i) => {
-        const li = document.createElement("li");
-        li.textContent = text;
-        li.style.setProperty("--i", i);
-        $("detailBullets").appendChild(li);
-      });
-      $("seeAllBtn").textContent = `See all ${config.items.length}: ${config.label.toLowerCase()}`;
-      play($("description"), "swap");
-    }
-
-    /* Wardrobe panel: every option in the category, side by side */
-    function openWardrobe(layer) {
-      const config = portfolio[layer];
-      $("wardrobeTitle").textContent = config.itemType;
-      $("wardrobeSub").textContent = `${config.label}: click one to wear it and read about it`;
-      $("wardrobeItems").innerHTML = config.items.map((item, i) => `
-        <button class="option${i === state[layer] ? " wearing" : ""}" type="button" data-layer="${layer}" data-index="${i}" style="--i:${i}">
-          <span class="option-preview">${thumb(item)}</span>
-          <strong>${item.name}</strong>
-          <span class="option-tag">${i === state[layer] ? "Wearing" : "Wear this"}</span>
-        </button>`).join("");
-      $("wardrobe").showModal();
-      $("wardrobeItems").querySelector(".wearing").focus();
-    }
-
-    function wear(layer, index) {
+    /* Puts one piece of clothing on the character */
+    function dress(layer, index) {
+      if (state[layer] === index) return;
       state[layer] = index;
-      activeLayer = layer;
       const image = $("character").querySelector(`[data-layer="${layer}"]`);
       image.src = itemOf(layer).image;
       play(image, "drop");
-      play($("character"), "hop");
-      burst(layer);
-      renderButtons();
-      renderDescription();
+    }
+
+    /* Marks an entry as the one being read, and wears it */
+    function read(layer, index) {
+      dress(layer, index);
+      activeLayer = layer;
+      document.querySelectorAll(".entry").forEach((el) =>
+        el.classList.toggle("active", el.dataset.layer === layer && Number(el.dataset.index) === index));
+      document.querySelectorAll("#tabs a").forEach((el) => {
+        if (el.dataset.layer === layer) el.setAttribute("aria-current", "true");
+        else el.removeAttribute("aria-current");
+      });
       renderScene();
+    }
+
+    /* Scrolling: the entry at the reading line gets worn */
+    const narrow = matchMedia("(max-width: 860px)");
+    let lastSeen = null;
+    let jumpUntil = 0;
+    const stickyBottom = () => $("tabs").offsetHeight +
+      (narrow.matches && getComputedStyle($("stage")).position === "sticky" ? $("stage").offsetHeight : 0);
+    function entryAtLine() {
+      const top = stickyBottom();
+      const room = innerHeight - top;
+      const left = document.documentElement.scrollHeight - innerHeight - scrollY;
+      /* near the end of the page the line slides down so the last entries get a turn */
+      const slide = Math.max(0, 1 - left / (room * 0.65));
+      const line = top + room * (0.35 + 0.65 * slide);
+      const all = [...document.querySelectorAll(".entry")];
+      return all.filter((el) => el.getBoundingClientRect().top <= line).pop() || all[0];
+    }
+    function onScroll() {
+      const el = entryAtLine();
+      if (el === lastSeen) return;
+      lastSeen = el;
+      if (performance.now() < jumpUntil) return;
+      read(el.dataset.layer, Number(el.dataset.index));
     }
 
     /* Pixel confetti around the piece that changed */
@@ -354,32 +340,32 @@
     }
 
     /* ---------- Clicks and keys ---------- */
-    $("switchboard").addEventListener("click", (e) => {
-      const button = e.target.closest(".category");
-      if (button) openWardrobe(button.dataset.layer);
+    $("tabs").addEventListener("click", (e) => {
+      const link = e.target.closest("a");
+      if (!link) return;
+      jumpUntil = performance.now() + 1000;   // don't flick through every outfit on the way
+      read(link.dataset.layer, 0);
     });
-    $("seeAllBtn").addEventListener("click", () => openWardrobe(activeLayer));
-    $("wardrobeItems").addEventListener("click", (e) => {
-      const option = e.target.closest(".option");
-      if (!option) return;
-      $("wardrobe").close();
-      wear(option.dataset.layer, Number(option.dataset.index));
-      document.querySelector(`.category[data-layer="${activeLayer}"]`).focus({ preventScroll: true });
-      if (innerWidth <= 860) $("stage").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("entries").addEventListener("click", (e) => {
+      const el = e.target.closest(".entry");
+      if (!el || String(getSelection())) return;
+      read(el.dataset.layer, Number(el.dataset.index));
+      play($("character"), "hop");
+      burst(el.dataset.layer);
     });
-    $("wardrobeItems").addEventListener("keydown", (e) => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (!step) return;
-      const all = [...$("wardrobeItems").children];
-      all[(all.indexOf(document.activeElement) + step + all.length) % all.length].focus();
-    });
-    $("wardrobeClose").addEventListener("click", () => $("wardrobe").close());
-    $("wardrobe").addEventListener("click", (e) => { if (e.target === $("wardrobe")) $("wardrobe").close(); });
+    let ticking = false;
+    addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { ticking = false; onScroll(); });
+    }, { passive: true });
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty("--stick", stickyBottom() + "px");
+    }).observe($("stage"));
 
     $("accessorizeBtn").addEventListener("click", () => {
       $("tray").hidden = !$("tray").hidden;
       $("accessorizeBtn").setAttribute("aria-expanded", String(!$("tray").hidden));
-      if (!$("tray").hidden) $("tray").scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
     $("tray").addEventListener("click", (e) => {
       const item = e.target.closest(".tray-item");
@@ -388,13 +374,10 @@
     $("shuffleBtn").addEventListener("click", () => {
       order.forEach((layer) => {
         const total = portfolio[layer].items.length;
-        state[layer] = (state[layer] + 1 + Math.floor(Math.random() * (total - 1))) % total;
-        const image = $("character").querySelector(`[data-layer="${layer}"]`);
-        image.src = itemOf(layer).image;
-        play(image, "drop");
+        dress(layer, (state[layer] + 1 + Math.floor(Math.random() * (total - 1))) % total);
+        burst(layer);
       });
-      const next = order[Math.floor(Math.random() * order.length)];
-      wear(next, state[next]);
+      play($("character"), "hop");
     });
     let line = 0;
     $("character").addEventListener("click", () => {
@@ -408,8 +391,11 @@
     });
 
     /* ---------- Start screen: shown once per visit ---------- */
+    const startKeys = new AbortController();
     function startGame(instant) {
+      startKeys.abort();
       $("page").inert = false;
+      document.documentElement.classList.remove("locked");
       try { sessionStorage.setItem("started", "yes"); } catch {}
       if (instant) return $("startScreen").remove();
       $("startScreen").classList.add("leaving");
@@ -419,21 +405,24 @@
         say(lines[line++]);
       }, 600);
     }
-    $("startBtn").addEventListener("click", () => startGame(false), { once: true });
+    /* Clicking anywhere, scrolling or swiping all start it */
+    const once = { signal: startKeys.signal, passive: true };
+    $("startScreen").addEventListener("click", (e) => { if (!e.target.closest("a")) startGame(false); }, once);
+    $("startScreen").addEventListener("wheel", () => startGame(false), once);
+    $("startScreen").addEventListener("touchmove", () => startGame(false), once);
 
     /* ---------- Go ---------- */
     $("character").innerHTML = characterHtml();
     $("startCharacter").innerHTML = characterHtml();
-    renderButtons();
-    renderDescription();
+    renderPage();
     renderAccessories();
-    renderScene();
+    onScroll();
     loadSong();
     Object.values(portfolio).forEach((c) => c.items.forEach((i) => { new Image().src = i.image; }));
     let started = false;
     try { started = sessionStorage.getItem("started") === "yes"; } catch {}
     if (started) startGame(true);
-    else { $("page").inert = true; $("startBtn").focus(); }
+    else { $("page").inert = true; document.documentElement.classList.add("locked"); $("startBtn").focus(); }
 </script>
 </body>
 </html>
